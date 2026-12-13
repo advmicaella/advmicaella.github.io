@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://advmicaella.github.io/sitemap-index.xml

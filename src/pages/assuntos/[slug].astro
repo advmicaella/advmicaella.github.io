@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { assuntosPaginas } from '../../data/assuntos';
+import { dicas } from '../../data/dicas';
+
+export async function getStaticPaths() {
+  return assuntosPaginas.map(a => ({ params: { slug: a.slug }, props: { assunto: a } }));
+}
+
+const { assunto } = Astro.props;
+const site = Astro.site!;
+const WHATSAPP = 'https://wa.me/5569992740200';
+
+const posts = await getCollection('blog');
+const artigos = assunto.artigos
+  .map(slug => posts.find(p => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const dicasDoAssunto = dicas.filter(d => d.assuntos.includes(assunto.id));
+const outros = assuntosPaginas.filter(a => a.slug !== assunto.slug);
+
+const pageURL = new URL(`/assuntos/${assunto.slug}/`, site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: assunto.nome,
+      description: assunto.chamada,
+      url: pageURL,
+      inLanguage: 'pt-BR',
+      author: { '@type': 'Person', name: 'Micaella Dallagnolli Freitas', jobTitle: 'Advogada' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', site).href },
+        { '@type': 'ListItem', position: 2, name: 'Assuntos', item: new URL('/assuntos/', site).href },
+        { '@type': 'ListItem', position: 3, name: assunto.nome, item: pageURL },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout
+  title={`${assunto.nome}: artigos, dicas e perguntas`}
+  description={`${assunto.chamada} Por Micaella Dallagnolli Freitas, advogada em Porto Velho (RO).`}
+  schemaJSON={schema}
+>
+  <div class="section">
+    <div class="container-narrow">
+      <div class="page-intro">
+        <nav class="breadcrumb" aria-label="Caminho">
+          <a href="/">Início</a>
+          <span class="breadcrumb-sep">›</span>
+          <a href="/assuntos">Assuntos</a>
+          <span class="breadcrumb-sep">›</span>
+          <span style="color: var(--text-light);">{assunto.nome}</span>
+        </nav>
+        <h1>{assunto.nome}</h1>
+      </div>
+
+      <div class="assunto-texto">
+        {assunto.texto.map(p => <p>{p}</p>)}
+      </div>
+
+      <nav class="assunto-indice" aria-label="Nesta página">
+        {artigos.length > 0 && <a href="#artigos">Artigos ({artigos.length})</a>}
+        {dicasDoAssunto.length > 0 && <a href="#dicas">Dicas rápidas ({dicasDoAssunto.length})</a>}
+        {assunto.perguntas.length > 0 && <a href="#perguntas">Perguntas frequentes ({assunto.perguntas.length})</a>}
+      </nav>
+
+      {artigos.length > 0 && (
+        <section class="assunto-bloco" id="artigos">
+          <h2 class="assunto-bloco-titulo">Artigos</h2>
+          <div class="posts-list">
+            {artigos.map(post => (
+              <div class="post-list-item">
+                <h3 class="post-title"><a href={`/blog/${post.slug}`}>{post.data.title}</a></h3>
+                <p class="post-excerpt">{post.data.excerpt}</p>
+                <div style="margin-top: .75rem;">
+                  <a href={`/blog/${post.slug}`} class="btn btn-ghost">Ler artigo →</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {dicasDoAssunto.length > 0 && (
+        <section class="assunto-bloco" id="dicas">
+          <h2 class="assunto-bloco-titulo">Dicas rápidas</h2>
+          <ul class="assunto-dicas">
+            {dicasDoAssunto.map(d => (
+              <li class="assunto-dica">
+                <span class="assunto-dica-tipo">{d.url.includes('/reel/') ? 'Vídeo' : 'Post'}</span>
+                <h3>{d.titulo}</h3>
+                <p>{d.resumo}</p>
+                <a href={d.url} target="_blank" rel="noopener">Ver no Instagram →</a>
+              </li>
+            ))}
+          </ul>
+          <p class="assunto-mais">
+            <a href="/dicas">Ver todas as dicas rápidas com os vídeos →</a>
+          </p>
+        </section>
+      )}
+
+      {assunto.perguntas.length > 0 && (
+        <section class="assunto-bloco" id="perguntas">
+          <h2 class="assunto-bloco-titulo">Perguntas frequentes</h2>
+          <ul class="assunto-perguntas">
+            {assunto.perguntas.map(q => (
+              <li><a href={`/faq#${q.id}`}>{q.pergunta}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div class="post-cta">
+        <div class="post-cta-inner">
+          <p class="post-cta-title">Tem uma dúvida sobre {assunto.nome.toLowerCase()}?</p>
+          <p class="post-cta-desc">Cada caso tem os seus detalhes. Atendo em Porto Velho (RO), presencialmente ou por videochamada, mediante agendamento.</p>
+          <div class="post-cta-links">
+            <a href={WHATSAPP} target="_blank" rel="noopener" class="btn btn-primary">Fale comigo</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="assunto-bloco" aria-label="Outros assuntos">
+        <h2 class="assunto-bloco-titulo">Outros assuntos</h2>
+        <div class="assunto-outros">
+          {outros.map(a => <a class="tag" href={`/assuntos/${a.slug}`}>{a.nome}</a>)}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

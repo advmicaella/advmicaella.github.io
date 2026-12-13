@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { assuntosPaginas } from '../data/assuntos';
+---
+<BaseLayout
+  title="Página não encontrada"
+  description="Esta página não existe ou mudou de endereço."
+  noindex
+>
+  <div class="section">
+    <div class="container-narrow erro-pagina">
+      <p class="erro-codigo">Erro 404</p>
+      <h1>Esta página não foi encontrada</h1>
+      <p class="erro-texto">O link pode estar errado ou a página mudou de endereço. Você pode procurar o que precisa aqui embaixo.</p>
+
+      <form class="erro-busca" action="/busca" method="get" role="search">
+        <label for="erro-q" class="sr-only">Buscar no site</label>
+        <input id="erro-q" name="q" type="search" placeholder="Ex.: usucapião, ITBI, matrícula" />
+        <button type="submit" class="btn btn-primary">Buscar</button>
+      </form>
+
+      <div class="erro-atalhos">
+        <a href="/" class="btn btn-light">Página inicial</a>
+        <a href="/blog" class="btn btn-light">Artigos</a>
+        <a href="/dicas" class="btn btn-light">Dicas rápidas</a>
+        <a href="/faq" class="btn btn-light">Perguntas frequentes</a>
+      </div>
+
+      <p class="erro-sub">Ou escolha um assunto:</p>
+      <div class="assunto-outros">
+        {assuntosPaginas.map(a => <a class="tag" href={`/assuntos/${a.slug}`}>{a.nome}</a>)}
+      </div>
+
+      <div class="post-cta">
+        <div class="post-cta-inner">
+          <p class="post-cta-title">Não achou o que procurava?</p>
+          <p class="post-cta-desc">Me mande a sua dúvida pelo WhatsApp.</p>
+          <div class="post-cta-links">
+            <a href="https://wa.me/5569992740200" target="_blank" rel="noopener" class="btn btn-primary">Fale comigo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
