@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = await getCollection('blog');
+const porSlug = Object.fromEntries(posts.map(p => [p.slug, p]));
+
+// Cada trilha só lista artigos que existem no blog.
+const trilhas = [
+  {
+    titulo: 'Vou comprar um imóvel',
+    texto: 'Antes de assinar, vale entender o que conferir e por que o pagamento sozinho não faz de você o dono.',
+    artigos: ['due-diligence-imobiliaria-historia-juridica-do-imovel', 'paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono'],
+  },
+  {
+    titulo: 'Já paguei, mas o imóvel não está no meu nome',
+    texto: 'Contrato assinado e valor pago não bastam. Veja o que falta para a propriedade ser sua.',
+    artigos: ['paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono'],
+  },
+  {
+    titulo: 'Moro no imóvel, mas não tenho escritura',
+    texto: 'Morar não é o mesmo que ser dono, mas a posse tem valor e pode levar à propriedade.',
+    artigos: ['morar-num-imovel-nao-significa-ser-dono', 'voce-nao-e-o-dono-mas-a-lei-pode-proteger-voce'],
+  },
+  {
+    titulo: 'Estão tentando me tirar do imóvel',
+    texto: 'Inquilino, quem mora emprestado ou de favor: mesmo sem ser dono, a lei protege a posse.',
+    artigos: ['voce-nao-e-o-dono-mas-a-lei-pode-proteger-voce'],
+  },
+].map(t => ({ ...t, artigos: t.artigos.map(s => porSlug[s]).filter(Boolean) }))
+ .filter(t => t.artigos.length > 0);
+---
+<BaseLayout
+  title="Comece por aqui"
+  description="Escolha a sua situação e veja quais artigos ler primeiro sobre compra, posse, registro e proteção do imóvel."
+>
+  <div class="section">
+    <div class="container-narrow">
+      <div class="page-intro">
+        <h1>Comece por aqui</h1>
+        <p>Escolha a situação mais parecida com a sua e veja por onde começar a leitura.</p>
+      </div>
+
+      <div class="trail-list">
+        {trilhas.map((t, i) => (
+          <section class="trail">
+            <p class="trail-number">{String(i + 1).padStart(2, '0')}</p>
+            <div>
+              <h2 class="trail-title">{t.titulo}</h2>
+              <p class="trail-text">{t.texto}</p>
+              <ul class="trail-posts">
+                {t.artigos.map(p => (
+                  <li><a href={`/blog/${p.slug}`}>{p.data.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
+      </div>
+
+      <div class="trail-more">
+        <p class="trail-more-title">Outros jeitos de encontrar o que procura</p>
+        <div class="topic-chips">
+          <a href="/glossario" class="topic-chip">Glossário de termos</a>
+          <a href="/busca" class="topic-chip">Buscar nos artigos</a>
+          <a href="/faq" class="topic-chip">Perguntas frequentes</a>
+          <a href="/blog" class="topic-chip">Todos os artigos</a>
+        </div>
+      </div>
+
+      <div class="post-cta">
+        <div class="post-cta-inner">
+          <p class="post-cta-title">Não encontrou a sua situação?</p>
+          <p class="post-cta-desc">
+            Os artigos são informativos. Para orientação sobre o seu caso específico, agende uma consulta.
+          </p>
+          <div class="post-cta-links">
+            <a href="https://wa.me/5569992740200" target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+            <a href="mailto:advmicaella@gmail.com" class="btn btn-outline" style="color: var(--blue-dark); border-color: var(--blue);">E-mail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

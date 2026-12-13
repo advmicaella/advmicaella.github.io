@@ -59,7 +59,7 @@ function formatarData(date: Date) {
                   </h2>
                   <p class="post-excerpt">{post.data.excerpt}</p>
                   <div class="tags-list">
-                    {post.data.tags.map(tag => (
+                    {post.data.tags.slice(0, 3).map(tag => (
                       <span class="tag">{tag}</span>
                     ))}
                   </div>

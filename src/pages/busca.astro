@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Buscar nos artigos"
+  description="Procure um assunto nos artigos do blog: posse, usucapião, matrícula, escritura, ITBI e mais."
+>
+  <div class="section">
+    <div class="container-narrow">
+      <div class="page-intro">
+        <h1>Buscar nos artigos</h1>
+        <p>Digite uma palavra, como "matrícula", "posse" ou "usucapião".</p>
+      </div>
+
+      <form class="search-form" role="search" onsubmit="return false;">
+        <label for="busca-campo" class="visually-hidden">Buscar</label>
+        <input id="busca-campo" type="search" name="q" placeholder="O que você procura?" autocomplete="off" />
+      </form>
+
+      <p id="busca-status" class="search-status" aria-live="polite"></p>
+      <div id="busca-resultados" class="search-results"></div>
+
+      <p class="search-help">
+        Não achou? Veja o <a href="/glossario">glossário</a>, as <a href="/faq">perguntas frequentes</a> ou <a href="/comece-por-aqui">comece por aqui</a>.
+      </p>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var campo = document.getElementById('busca-campo');
+      var status = document.getElementById('busca-status');
+      var lista = document.getElementById('busca-resultados');
+      var itens = null;
+
+      function norm(s) {
+        return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function trecho(texto, termo) {
+        var t = norm(texto), i = t.indexOf(termo);
+        if (i < 0) return '';
+        var ini = Math.max(0, i - 70), fim = Math.min(texto.length, i + termo.length + 110);
+        return (ini > 0 ? '… ' : '') + texto.slice(ini, fim) + (fim < texto.length ? ' …' : '');
+      }
+      function buscar() {
+        var q = norm(campo.value.trim());
+        var url = new URL(window.location.href);
+        if (q) url.searchParams.set('q', campo.value.trim()); else url.searchParams.delete('q');
+        history.replaceState(null, '', url);
+        if (!itens) return;
+        if (q.length < 2) { status.textContent = ''; lista.innerHTML = ''; return; }
+        var palavras = q.split(/\s+/);
+        var res = itens.map(function (p) {
+          var titulo = norm(p.titulo), resumo = norm(p.resumo), tags = norm(p.tags.join(' ') + ' ' + p.categoria), texto = norm(p.texto);
+          var pontos = 0;
+          for (var k = 0; k < palavras.length; k++) {
+            var w = palavras[k], achou = false;
+            if (titulo.indexOf(w) >= 0) { pontos += 5; achou = true; }
+            if (tags.indexOf(w) >= 0) { pontos += 3; achou = true; }
+            if (resumo.indexOf(w) >= 0) { pontos += 2; achou = true; }
+            if (texto.indexOf(w) >= 0) { pontos += 1; achou = true; }
+            if (!achou) return null;
+          }
+          return { p: p, pontos: pontos };
+        }).filter(Boolean).sort(function (a, b) { return b.pontos - a.pontos; });
+
+        status.textContent = res.length === 0 ? 'Nenhum artigo encontrado.' : (res.length === 1 ? '1 artigo encontrado.' : res.length + ' artigos encontrados.');
+        lista.innerHTML = res.map(function (r) {
+          var p = r.p;
+          var t = trecho(p.texto, palavras[0]) || p.resumo;
+          return '<a class="search-result" href="/blog/' + esc(p.slug) + '">' +
+            '<span class="search-result-cat">' + esc(p.categoria) + '</span>' +
+            '<span class="search-result-title">' + esc(p.titulo) + '</span>' +
+            '<span class="search-result-text">' + esc(t) + '</span></a>';
+        }).join('');
+      }
+
+      fetch('/busca.json').then(function (r) { return r.json(); }).then(function (dados) {
+        itens = dados;
+        var q = new URL(window.location.href).searchParams.get('q');
+        if (q) campo.value = q;
+        buscar();
+      }).catch(function () {
+        status.textContent = 'Não foi possível carregar a busca agora. Tente recarregar a página.';
+      });
+      campo.addEventListener('input', buscar);
+      campo.focus();
+    })();
+  </script>
+</BaseLayout>
