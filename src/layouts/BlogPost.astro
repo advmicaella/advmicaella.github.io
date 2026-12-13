@@ -11,9 +11,10 @@ interface Props {
   readingTime?: number;
   slug: string;
   relatedPosts?: Array<{ slug: string; title: string; categoria: string; }>;
+  toc?: Array<{ slug: string; text: string; }>;
 }
 
-const { title, date, excerpt, categoria, tags, readingTime, slug, relatedPosts = [] } = Astro.props;
+const { title, date, excerpt, categoria, tags, readingTime, slug, relatedPosts = [], toc = [] } = Astro.props;
 
 const dataFormatada = date.toLocaleDateString('pt-BR', {
   day: '2-digit',
@@ -49,7 +50,7 @@ const schema = {
       <nav class="breadcrumb" aria-label="Caminho" style="margin-bottom: 1.5rem;">
         <a href="/">Início</a>
         <span class="breadcrumb-sep">›</span>
-        <a href="/blog">Blog</a>
+        <a href="/blog">Artigos</a>
         <span class="breadcrumb-sep">›</span>
         <span style="color: var(--text-light);">{title}</span>
       </nav>
@@ -63,22 +64,44 @@ const schema = {
             )}
           </div>
           <h1>{title}</h1>
-          {tags.length > 0 && (
+          <div class="post-author">
+            <img src="/micaella.jpg" alt="" width="44" height="44" loading="lazy" />
+            <div>
+              <div class="post-author-name">Micaella Dallagnolli Freitas</div>
+              <div class="post-author-meta">Advogada · OAB/RO 14.891</div>
+            </div>
+          </div>
+        </header>
+
+        {toc.length >= 2 && (
+          <nav class="toc" aria-label="Neste artigo">
+            <p class="toc-title">Neste artigo</p>
+            <ol>
+              {toc.map(h => (
+                <li><a href={`#${h.slug}`}>{h.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        {tags.length > 0 && (
+          <div class="post-tags">
+            <p class="post-tags-title">Assuntos</p>
             <div class="tags-list">
               {tags.map(tag => (
                 <span class="tag">{tag}</span>
               ))}
             </div>
-          )}
-        </header>
-
-        <div class="prose">
-          <slot />
-        </div>
+          </div>
+        )}
       </article>
 
       <div class="share-section">
-        <span class="share-label">Compartilhar</span>
+        <span class="share-label">Guarde ou envie para quem precisa</span>
         <a
           href={`https://wa.me/?text=${shareText}`}
           target="_blank"
@@ -88,7 +111,18 @@ const schema = {
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Enviar no WhatsApp
         </a>
+        <button type="button" class="copy-link" data-url={articleURL}>Copiar link</button>
       </div>
+      <script is:inline>
+        document.querySelectorAll('.copy-link').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var url = btn.getAttribute('data-url');
+            var done = function () { btn.textContent = 'Link copiado'; setTimeout(function () { btn.textContent = 'Copiar link'; }, 2000); };
+            if (navigator.clipboard) { navigator.clipboard.writeText(url).then(done, function () { window.prompt('Copie o link:', url); }); }
+            else { window.prompt('Copie o link:', url); }
+          });
+        });
+      </script>
 
       <div class="post-cta">
         <div class="post-cta-inner">
@@ -102,7 +136,7 @@ const schema = {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               WhatsApp
             </a>
-            <a href="mailto:advmicaella@gmail.com" class="btn btn-outline" style="color: var(--navy); border-color: var(--navy);">
+            <a href="mailto:advmicaella@gmail.com" class="btn btn-outline" style="color: var(--blue-dark); border-color: var(--blue);">
               E-mail
             </a>
           </div>
@@ -127,7 +161,7 @@ const schema = {
         <NewsletterForm />
       </div>
 
-      <a href="/blog" class="back-link">← Voltar ao Blog</a>
+      <a href="/blog" class="back-link">← Voltar aos artigos</a>
     </div>
   </div>
 </BaseLayout>

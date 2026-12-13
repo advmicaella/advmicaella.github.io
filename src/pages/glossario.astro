@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Definições escritas a partir dos artigos e das Perguntas frequentes do próprio blog.
+// Texto para revisão da Micaella antes de publicar.
+const termos = [
+  { termo: 'Ações possessórias', texto: 'Ações na Justiça que existem para proteger quem exerce a posse contra ameaças, perturbações ou a perda do imóvel. Podem ser usadas até contra o próprio dono, quando ele tenta retomar o imóvel sem processo.', artigo: 'voce-nao-e-o-dono-mas-a-lei-pode-proteger-voce' },
+  { termo: 'Adjudicação compulsória', texto: 'Caminho para quem comprou e pagou o imóvel, mas o vendedor não assina a escritura ou não está mais disponível. O comprador pede que a transferência seja feita com base no contrato.' },
+  { termo: 'Cadeia dominial', texto: 'A sequência de transmissões que levou o imóvel até o dono atual. Uma falha nessa sequência pode trazer problemas para quem compra.', artigo: 'due-diligence-imobiliaria-historia-juridica-do-imovel' },
+  { termo: 'Comodato', texto: 'Empréstimo de um bem sem cobrança. Quem mora num imóvel emprestado, com permissão do dono, é comodatário, e a lei também protege a posse dessa pessoa.', artigo: 'voce-nao-e-o-dono-mas-a-lei-pode-proteger-voce' },
+  { termo: 'Contrato de gaveta', texto: 'Nome popular do contrato particular de compra e venda que nunca foi registrado em cartório. Vale entre quem assinou, mas não transfere a propriedade.', artigo: 'paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono' },
+  { termo: 'Due diligence imobiliária', texto: 'Análise da história jurídica do imóvel antes de comprar: quem já foi dono, que dívidas e restrições existem, se há ações judiciais e como está a situação com a prefeitura.', artigo: 'due-diligence-imobiliaria-historia-juridica-do-imovel' },
+  { termo: 'Escritura', texto: 'Documento público feito pelo tabelião no Cartório de Notas, que formaliza a compra e venda. Sozinha, a escritura não transfere a propriedade: ela ainda precisa ser registrada.', artigo: 'paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono' },
+  { termo: 'Fâmulo da posse', texto: 'Quem está no imóvel apenas cumprindo ordens de outra pessoa. A lei diz que essa pessoa tem detenção, e não posse, por isso não tem as mesmas proteções de um possuidor.', artigo: 'voce-nao-e-o-dono-mas-a-lei-pode-proteger-voce' },
+  { termo: 'IPTU', texto: 'Imposto municipal cobrado todo ano sobre imóveis urbanos.' },
+  { termo: 'ITBI', texto: 'Imposto municipal cobrado quando um imóvel é transferido de uma pessoa para outra mediante pagamento. Costuma ser pago na hora de fazer a escritura, e a alíquota varia de município para município.' },
+  { termo: 'Matrícula', texto: 'É como a certidão de nascimento do imóvel, no Cartório de Registro de Imóveis. Nela consta quem é o dono e o que está registrado sobre o imóvel.', artigo: 'paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono' },
+  { termo: 'Ônus', texto: 'Dívidas, garantias ou restrições registradas na matrícula do imóvel. Aparecem na certidão de matrícula e devem ser conferidas antes de qualquer compra.', artigo: 'due-diligence-imobiliaria-historia-juridica-do-imovel' },
+  { termo: 'Posse', texto: 'O uso e o cuidado do imóvel na prática: morar, cuidar, pagar as contas. Ter a posse não é o mesmo que ser dono, mas a posse tem valor e é protegida pela lei.', artigo: 'morar-num-imovel-nao-significa-ser-dono' },
+  { termo: 'Propriedade', texto: 'O direito de ser dono, reconhecido pela lei. No caso de imóvel, nasce com o registro da transferência na matrícula, no Cartório de Registro de Imóveis.', artigo: 'morar-num-imovel-nao-significa-ser-dono' },
+  { termo: 'Registro', texto: 'Ato do Cartório de Registro de Imóveis que transfere de fato a propriedade. Sem o registro, para a lei, o dono continua sendo quem está na matrícula.', artigo: 'paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono' },
+  { termo: 'Reurb', texto: 'Regularização fundiária urbana: medidas jurídicas, urbanísticas e sociais para regularizar núcleos urbanos informais, como loteamentos irregulares e ocupações. Ao final, os ocupantes podem receber o título do imóvel.' },
+  { termo: 'Usucapião', texto: 'Forma de se tornar dono pela posse prolongada, contínua e sem oposição, desde que cumpridos os requisitos de cada modalidade. Pode ser feita na Justiça ou, em certos casos, direto no cartório.', artigo: 'morar-num-imovel-nao-significa-ser-dono' },
+  { termo: 'Valor venal', texto: 'Valor de referência que a prefeitura atribui ao imóvel e usa no cálculo de impostos.' },
+];
+
+function slugify(str: string) {
+  return str.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+const letras = [...new Set(termos.map(t => t.termo[0].toUpperCase()))];
+---
+<BaseLayout
+  title="Glossário"
+  description="Termos de direito imobiliário explicados em palavras simples: posse, propriedade, matrícula, escritura, registro, usucapião, ITBI e outros."
+>
+  <div class="section">
+    <div class="container-narrow">
+      <div class="page-intro">
+        <h1>Glossário</h1>
+        <p>As palavras que aparecem nos artigos, explicadas em linguagem simples.</p>
+      </div>
+
+      <nav class="glossary-letters" aria-label="Letras">
+        {letras.map(l => <a href={`#letra-${l}`}>{l}</a>)}
+      </nav>
+
+      <dl class="glossary">
+        {termos.map((t, i) => (
+          <div class="glossary-item" id={slugify(t.termo)}>
+            {(i === 0 || termos[i - 1].termo[0].toUpperCase() !== t.termo[0].toUpperCase()) && (
+              <span class="glossary-anchor" id={`letra-${t.termo[0].toUpperCase()}`}></span>
+            )}
+            <dt>{t.termo}</dt>
+            <dd>
+              {t.texto}
+              {t.artigo && (
+                <a href={`/blog/${t.artigo}`} class="glossary-link">Leia o artigo sobre isso →</a>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="glossary-note">
+        Este glossário tem caráter informativo. Cada situação tem detalhes próprios, que só uma análise do caso mostra.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
