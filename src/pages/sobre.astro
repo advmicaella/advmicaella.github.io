@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramEmbed from '../components/InstagramEmbed.astro';
 ---
 <BaseLayout
   title="Sobre"
@@ -90,6 +91,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               consultoria ou orientação jurídica individualizada.
             </p>
           </div>
+
+          <section class="about-video" aria-label="Minha história em vídeo">
+            <h2 class="about-section-title">Minha história em vídeo</h2>
+            <InstagramEmbed url="https://www.instagram.com/reel/DfDaV0bKWN5/" />
+          </section>
         </div>
 
         <!-- SIDEBAR -->
@@ -147,4 +153,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </div>
   </div>
+  <script async src="//www.instagram.com/embed.js"></script>
 </BaseLayout>
