@@ -2,23 +2,124 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InstagramEmbed from '../components/InstagramEmbed.astro';
 
-// Cole aqui os links dos posts/reels do Instagram que quer destacar (ex: "https://www.instagram.com/p/XXXXXXXXX/")
-const instagramPosts: string[] = [
-  'https://www.instagram.com/p/DgyKzvRkr_p/',
-  'https://www.instagram.com/reel/DgvcLDNSbiq/',
-  'https://www.instagram.com/reel/DgvVzQDKG6X/',
-  'https://www.instagram.com/p/Dgqb3cbktYR/',
-  'https://www.instagram.com/p/DghcLYXoGUZ/',
-  'https://www.instagram.com/p/Dgdg88qIPfo/',
-  'https://www.instagram.com/reel/DgBtlxCq3Zj/',
-  'https://www.instagram.com/p/Df8BefEGZO_/',
-  'https://www.instagram.com/reel/De-XOR6KoHR/',
-  'https://www.instagram.com/reel/DcR9bKDKeEX/',
-  'https://www.instagram.com/reel/DR0NQZpEk-3/',
-  'https://www.instagram.com/reel/DJIcj6IOuKi/',
-  'https://www.instagram.com/p/DIKpD2KoN-e/',
-  'https://www.instagram.com/p/DVdb2umDrai/',
+// Assuntos usados nos botões do topo.
+const assuntos = [
+  { id: 'registro', nome: 'Registro e matrícula' },
+  { id: 'compra', nome: 'Compra e venda' },
+  { id: 'usucapiao', nome: 'Usucapião' },
+  { id: 'regularizacao', nome: 'Regularização' },
+  { id: 'impostos', nome: 'IPTU e ITBI' },
 ];
+
+// Artigos do blog ligados às dicas.
+const artigos = {
+  historia: { href: '/blog/due-diligence-imobiliaria-historia-juridica-do-imovel', titulo: 'O imóvel pode estar perfeito. A história dele, nem sempre.' },
+  morar: { href: '/blog/morar-num-imovel-nao-significa-ser-dono', titulo: 'Morar num imóvel não significa ser dono — mas pode valer muito' },
+  paguei: { href: '/blog/paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono', titulo: 'Paguei tudo pelo imóvel — mas ainda não sou dono?' },
+};
+
+// Para incluir uma dica nova: copie um bloco, troque o link, o título, o resumo e os assuntos.
+// Os títulos e resumos saem das legendas dos posts. Ordem: do mais novo para o mais antigo.
+type Dica = { url: string; titulo: string; resumo: string; assuntos: string[]; artigo?: keyof typeof artigos };
+const dicas: Dica[] = [
+  {
+    url: 'https://www.instagram.com/p/DgyKzvRkr_p/',
+    titulo: 'Esqueceram da documentação!',
+    resumo: '5 sinais de que a documentação do imóvel pode ter pendências: compra sem registro, dívidas, obra fora da matrícula, metragem diferente e estado civil desatualizado.',
+    assuntos: ['registro', 'regularizacao'],
+    artigo: 'historia',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DgvcLDNSbiq/',
+    titulo: 'Comprou um imóvel? Ainda falta um passo',
+    resumo: 'Escritura, ITBI e registro: os três passos para o imóvel ficar no seu nome. Sem o registro, quem comprou continua, no papel, sem ser o dono.',
+    assuntos: ['compra', 'registro', 'impostos'],
+    artigo: 'paguei',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DgvVzQDKG6X/',
+    titulo: 'Dá para negociar a dívida de IPTU?',
+    resumo: 'Alguns municípios têm programas de Refis, com desconto em juros e multas e parcelamento. Cada prefeitura define as regras, então vale conferir antes de pagar.',
+    assuntos: ['impostos'],
+  },
+  {
+    url: 'https://www.instagram.com/p/Dgqb3cbktYR/',
+    titulo: 'IPTU, ITBI, escritura e registro: qual a diferença?',
+    resumo: 'Os quatro nomes que aparecem na compra de um imóvel, um por um: dois impostos da prefeitura, o documento que formaliza a compra e o registro que passa o imóvel para o seu nome.',
+    assuntos: ['impostos', 'compra', 'registro'],
+    artigo: 'paguei',
+  },
+  {
+    url: 'https://www.instagram.com/p/DghcLYXoGUZ/',
+    titulo: 'Usucapião: 3 pontos que podem mudar o rumo da regularização',
+    resumo: 'O tempo e as condições da posse, os documentos que mostram a sua relação com o imóvel e a situação da matrícula pesam na análise de cada caso.',
+    assuntos: ['usucapiao', 'regularizacao'],
+    artigo: 'morar',
+  },
+  {
+    url: 'https://www.instagram.com/p/Dgdg88qIPfo/',
+    titulo: 'Antes de assinar, confira estes 4 pontos no contrato',
+    resumo: 'Assinar um contrato de compra e venda exige atenção aos detalhes. Confira se todas as informações e condições negociadas estão escritas corretamente.',
+    assuntos: ['compra'],
+    artigo: 'historia',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DgBtlxCq3Zj/',
+    titulo: 'Registrar tem custo. Não registrar também',
+    resumo: 'Quando a matrícula não mostra a realidade do imóvel, o problema aparece na hora de financiar, vender ou deixar de herança.',
+    assuntos: ['registro'],
+    artigo: 'paguei',
+  },
+  {
+    url: 'https://www.instagram.com/p/Df8BefEGZO_/',
+    titulo: 'Como perder seu imóvel em 10 dias',
+    resumo: 'Um guia às avessas com erros que deixam a documentação cheia de problemas, como deixar o registro para depois, não conferir a matrícula e combinar tudo só de boca.',
+    assuntos: ['regularizacao', 'registro'],
+  },
+  {
+    url: 'https://www.instagram.com/reel/De-XOR6KoHR/',
+    titulo: 'Seu imóvel está realmente regularizado?',
+    resumo: 'Para vender, financiar ou deixar o imóvel para os filhos com tranquilidade, a documentação precisa estar em ordem. O primeiro passo é entender a situação dos documentos.',
+    assuntos: ['regularizacao'],
+  },
+  {
+    url: 'https://www.instagram.com/reel/DcR9bKDKeEX/',
+    titulo: 'Regularizar não é só reunir documentos',
+    resumo: 'É preciso identificar o que está irregular, entender o que precisa ser feito e definir o caminho, antes de investir, vender ou transferir um imóvel.',
+    assuntos: ['regularizacao'],
+    artigo: 'historia',
+  },
+  {
+    url: 'https://www.instagram.com/p/DVdb2umDrai/',
+    titulo: 'Só é dono quem está na matrícula do imóvel',
+    resumo: 'Morar há anos no imóvel ou ter um contrato particular não faz de alguém o proprietário. A propriedade só se constitui com o registro na matrícula.',
+    assuntos: ['registro'],
+    artigo: 'morar',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DR0NQZpEk-3/',
+    titulo: 'Por que guardar os documentos do seu imóvel',
+    resumo: 'Contas de luz e água, comprovantes e papéis com seu nome e endereço ajudam a provar a posse, por exemplo na usucapião. Organize tudo em uma linha do tempo.',
+    assuntos: ['usucapiao', 'regularizacao'],
+    artigo: 'morar',
+  },
+  {
+    url: 'https://www.instagram.com/reel/DJIcj6IOuKi/',
+    titulo: 'Usucapião extrajudicial: os requisitos',
+    resumo: 'Dá para regularizar o imóvel direto no cartório, sem processo judicial, quando a posse, o tempo, o tipo de imóvel e os documentos cumprem o que a lei pede.',
+    assuntos: ['usucapiao'],
+    artigo: 'morar',
+  },
+  {
+    url: 'https://www.instagram.com/p/DIKpD2KoN-e/',
+    titulo: 'Três etapas para regularizar seu imóvel pela usucapião',
+    resumo: 'Para quem mora há anos no imóvel, já reformou e paga IPTU, mas ele ainda não está no seu nome.',
+    assuntos: ['usucapiao'],
+    artigo: 'morar',
+  },
+];
+
+const nomeAssunto = (id: string) => assuntos.find(a => a.id === id)?.nome ?? id;
 ---
 <BaseLayout
   title="Dicas Rápidas"
@@ -28,28 +129,76 @@ const instagramPosts: string[] = [
     <div class="container">
       <div class="page-intro">
         <h1>Dicas Rápidas</h1>
-        <p>Orientação jurídica em formato curto — acompanhe @advmicaella no Instagram</p>
+        <p>Os vídeos e posts do Instagram @advmicaella, cada um com um resumo do que ele explica.</p>
       </div>
-      <div class="section-header">
-        <div>
-          <p class="section-desc">Vídeos e posts com dicas sobre regularização de imóveis, usucapião e mais.</p>
-        </div>
+
+      <div class="dicas-topo">
+        <p class="dicas-intro">
+          Escolha um assunto para ver só as dicas sobre ele. Quando o tema tem um artigo no blog, o link para o texto completo aparece logo abaixo do resumo.
+        </p>
         <a href="https://instagram.com/advmicaella" target="_blank" rel="noopener" class="btn btn-primary">Seguir no Instagram</a>
       </div>
 
-      {instagramPosts.length > 0 ? (
-        <div class="instagram-grid">
-          {instagramPosts.map(url => (
-            <InstagramEmbed url={url} />
+      <div class="dicas-filtros" role="group" aria-label="Filtrar dicas por assunto">
+        <button type="button" class="dica-filtro is-active" data-filtro="todas" aria-pressed="true">Todas ({dicas.length})</button>
+        {assuntos.map(a => (
+          <button type="button" class="dica-filtro" data-filtro={a.id} aria-pressed="false">
+            {a.nome} ({dicas.filter(d => d.assuntos.includes(a.id)).length})
+          </button>
+        ))}
+      </div>
+
+      {dicas.length > 0 ? (
+        <div class="instagram-grid dicas-grid">
+          {dicas.map(d => (
+            <article class="dica-card" data-assuntos={d.assuntos.join(' ')}>
+              <div class="dica-texto">
+                <p class="dica-tags">
+                  <span class="dica-tipo">{d.url.includes('/reel/') ? 'Vídeo' : 'Post'}</span>
+                  {d.assuntos.map(id => <span>{nomeAssunto(id)}</span>)}
+                </p>
+                <h2 class="dica-titulo">{d.titulo}</h2>
+                <p class="dica-resumo">{d.resumo}</p>
+                {d.artigo && (
+                  <a class="dica-artigo" href={artigos[d.artigo].href}>Leia o artigo completo: {artigos[d.artigo].titulo} →</a>
+                )}
+              </div>
+              <InstagramEmbed url={d.url} />
+            </article>
           ))}
         </div>
       ) : (
         <p style="color: var(--text-light);">Nenhuma dica publicada ainda. Volte em breve.</p>
       )}
+      <p class="dicas-vazio" hidden>Nenhuma dica sobre esse assunto ainda.</p>
     </div>
   </div>
 
-  {instagramPosts.length > 0 && (
+  {dicas.length > 0 && (
     <script async src="//www.instagram.com/embed.js"></script>
   )}
+  <script is:inline>
+    (function () {
+      var botoes = document.querySelectorAll('.dica-filtro');
+      var cards = document.querySelectorAll('.dica-card');
+      var vazio = document.querySelector('.dicas-vazio');
+      botoes.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var f = b.getAttribute('data-filtro');
+          botoes.forEach(function (x) {
+            var on = x === b;
+            x.classList.toggle('is-active', on);
+            x.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          var vistos = 0;
+          cards.forEach(function (c) {
+            var mostra = f === 'todas' || (' ' + c.getAttribute('data-assuntos') + ' ').indexOf(' ' + f + ' ') > -1;
+            c.hidden = !mostra;
+            if (mostra) vistos++;
+          });
+          if (vazio) vazio.hidden = vistos > 0;
+        });
+      });
+    })();
+  </script>
 </BaseLayout>
