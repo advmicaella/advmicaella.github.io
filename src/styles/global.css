@@ -532,3 +532,7 @@ main { overflow-x: clip; }
 .dica-artigo:hover { text-decoration: underline; }
 .dica-card .instagram-media { box-shadow: none !important; border: 1px solid var(--border) !important; min-width: 0 !important; }
 .dicas-vazio { color: var(--text-light); }
+
+/* ===== SOBRE: VÍDEO ===== */
+.about-video { margin-top: 2.5rem; max-width: 540px; }
+.about-video .instagram-media { min-width: 0 !important; }
