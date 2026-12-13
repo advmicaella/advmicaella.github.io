@@ -130,7 +130,7 @@ const faqSchema = {
           <div class="faq-group">
             <p class="faq-group-title">Posse, Propriedade e Contratos</p>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="posse-e-propriedade">
                 <summary class="faq-question">Qual a diferença entre posse e propriedade de um imóvel?</summary>
                 <div class="faq-answer">
                   <p><strong>Posse</strong> é o uso e controle físico do imóvel — você mora, cuida, paga contas. <strong>Propriedade</strong> é o direito juridicamente reconhecido, comprovado pelo registro no cartório de imóveis.</p>
@@ -138,7 +138,7 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="moro-sem-escritura">
                 <summary class="faq-question">Moro há anos num imóvel sem escritura. Tenho algum direito?</summary>
                 <div class="faq-answer">
                   <p>Sim. Dependendo do tempo de posse, das condições de uso e da origem do imóvel, você pode ter direito à:</p>
@@ -151,7 +151,7 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="contrato-de-gaveta">
                 <summary class="faq-question">O que é um contrato de gaveta e ele tem valor legal?</summary>
                 <div class="faq-answer">
                   <p>Contrato de gaveta é o nome popular dado a um contrato particular de compra e venda que nunca foi registrado em cartório. Ele tem valor entre as partes signatárias, mas <strong>não é oponível a terceiros</strong> e não transfere a propriedade definitiva.</p>
@@ -164,7 +164,7 @@ const faqSchema = {
           <div class="faq-group">
             <p class="faq-group-title">Usucapião</p>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="o-que-e-usucapiao">
                 <summary class="faq-question">O que é usucapião e quando posso pedir?</summary>
                 <div class="faq-answer">
                   <p>Usucapião é a aquisição da propriedade pela posse prolongada, contínua e sem oposição. Os prazos variam:</p>
@@ -177,7 +177,7 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="usucapiao-no-cartorio">
                 <summary class="faq-question">Posso fazer usucapião sem entrar na Justiça?</summary>
                 <div class="faq-answer">
                   <p>Sim. Desde 2015, o Brasil permite a <strong>usucapião extrajudicial</strong>, feita diretamente no cartório de registro de imóveis, sem necessidade de ação judicial. O processo é mais rápido quando há consenso entre as partes.</p>
@@ -190,7 +190,7 @@ const faqSchema = {
           <div class="faq-group">
             <p class="faq-group-title">Adjudicação Compulsória e Reurb</p>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="adjudicacao-compulsoria">
                 <summary class="faq-question">O que é adjudicação compulsória?</summary>
                 <div class="faq-answer">
                   <p>É o instrumento jurídico usado quando você comprou um imóvel, pagou integralmente, mas o vendedor se recusa a assinar a escritura — ou não está mais disponível (faleceu, desapareceu, etc.).</p>
@@ -198,7 +198,7 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="reurb">
                 <summary class="faq-question">O que é regularização fundiária urbana (Reurb)?</summary>
                 <div class="faq-answer">
                   <p>A Reurb (Lei 13.465/2017) é o conjunto de medidas jurídicas, urbanísticas e sociais voltadas a regularizar núcleos urbanos informais — favelas, loteamentos irregulares, ocupações.</p>
@@ -211,7 +211,7 @@ const faqSchema = {
           <div class="faq-group">
             <p class="faq-group-title">ITBI, Escritura e Registro</p>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="o-que-e-itbi">
                 <summary class="faq-question">O que é ITBI e quando ele é cobrado?</summary>
                 <div class="faq-answer">
                   <p>ITBI é o <strong>Imposto sobre Transmissão de Bens Imóveis</strong> — um tributo municipal cobrado sempre que há transferência onerosa (paga) de um imóvel entre pessoas vivas. É pago no momento de lavrar a escritura.</p>
@@ -219,7 +219,7 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="contestar-itbi">
                 <summary class="faq-question">Posso contestar o valor do ITBI cobrado pela prefeitura?</summary>
                 <div class="faq-answer">
                   <p>Sim. Se o valor venal usado como base de cálculo estiver acima do valor real da transação, é possível impugnar administrativamente e, se necessário, judicialmente.</p>
@@ -227,7 +227,7 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="escritura-e-registro">
                 <summary class="faq-question">Qual a diferença entre escritura e registro de imóvel?</summary>
                 <div class="faq-answer">
                   <p><strong>Escritura</strong> é o documento público lavrado pelo tabelião no Cartório de Notas, que formaliza a compra e venda.</p>
@@ -241,7 +241,7 @@ const faqSchema = {
           <div class="faq-group">
             <p class="faq-group-title">Prazos e Atendimento</p>
             <div class="faq-list">
-              <details class="faq-item">
+              <details class="faq-item" id="tempo-para-regularizar">
                 <summary class="faq-question">Quanto tempo leva para regularizar um imóvel?</summary>
                 <div class="faq-answer">
                   <p>Depende muito da modalidade:</p>
@@ -255,14 +255,14 @@ const faqSchema = {
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="preciso-de-advogado">
                 <summary class="faq-question">Preciso de advogado para regularizar meu imóvel?</summary>
                 <div class="faq-answer">
                   <p>Para usucapião extrajudicial e judicial, <strong>sim — a lei exige representação por advogado</strong>. Para lavrar escritura, não é obrigatório, mas é recomendável para verificar a situação do imóvel antes do ato. Para processos de Reurb ou adjudicação compulsória, o advogado é fundamental para analisar a documentação e evitar problemas futuros.</p>
                 </div>
               </details>
 
-              <details class="faq-item">
+              <details class="faq-item" id="atendimento">
                 <summary class="faq-question">Como funciona o atendimento?</summary>
                 <div class="faq-answer">
                   <p>O atendimento é feito <strong>presencialmente em Porto Velho (RO)</strong> ou por <strong>videochamada</strong>, mediante agendamento.</p>
@@ -311,4 +311,16 @@ const faqSchema = {
       </div>
     </div>
   </div>
+  <script is:inline>
+    // Abre a pergunta quando o link chega com #nome-da-pergunta.
+    (function () {
+      function abrir() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+      }
+      abrir();
+      window.addEventListener('hashchange', abrir);
+    })();
+  </script>
 </BaseLayout>

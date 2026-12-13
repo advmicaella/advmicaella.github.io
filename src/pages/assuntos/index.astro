@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { assuntosPaginas } from '../../data/assuntos';
+import { dicas } from '../../data/dicas';
+
+const site = Astro.site!;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Assuntos',
+  url: new URL('/assuntos/', site).href,
+  hasPart: assuntosPaginas.map(a => ({ '@type': 'WebPage', name: a.nome, url: new URL(`/assuntos/${a.slug}/`, site).href })),
+};
+---
+<BaseLayout
+  title="Assuntos"
+  description="Direito imobiliário por assunto: registro e matrícula, compra e venda, usucapião, regularização, IPTU e ITBI. Artigos, dicas e perguntas frequentes em um só lugar."
+  schemaJSON={schema}
+>
+  <div class="section">
+    <div class="container">
+      <div class="page-intro">
+        <nav class="breadcrumb" aria-label="Caminho">
+          <a href="/">Início</a>
+          <span class="breadcrumb-sep">›</span>
+          <span style="color: var(--text-light);">Assuntos</span>
+        </nav>
+        <h1>Assuntos</h1>
+        <p>Escolha um tema para ver, num lugar só, os artigos, as dicas rápidas e as perguntas frequentes sobre ele.</p>
+      </div>
+
+      <div class="assuntos-grid">
+        {assuntosPaginas.map(a => {
+          const nDicas = dicas.filter(d => d.assuntos.includes(a.id)).length;
+          return (
+            <a class="assunto-card" href={`/assuntos/${a.slug}`}>
+              <h2>{a.nome}</h2>
+              <p>{a.chamada}</p>
+              <span class="assunto-card-conta">
+                {[
+                  a.artigos.length && `${a.artigos.length} ${a.artigos.length === 1 ? 'artigo' : 'artigos'}`,
+                  nDicas && `${nDicas} ${nDicas === 1 ? 'dica' : 'dicas'}`,
+                  a.perguntas.length && `${a.perguntas.length} ${a.perguntas.length === 1 ? 'pergunta' : 'perguntas'}`,
+                ].filter(Boolean).join(' · ')}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -5,10 +5,13 @@ interface Props {
   title: string;
   description?: string;
   schemaJSON?: object;
+  noindex?: boolean;
 }
 
-const { title, description = 'Informação jurídica clara sobre direito imobiliário em Rondônia — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891', schemaJSON } = Astro.props;
+const { title, description = 'Informação jurídica clara sobre direito imobiliário em Rondônia — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891', schemaJSON, noindex = false } = Astro.props;
 const GA_ID = 'G-F1XGWE5ZFL';
+// Código de confirmação do Google Search Console (só o valor de content da Tag HTML).
+const GOOGLE_VERIFICATION = '';
 const currentPath = Astro.url.pathname;
 const canonicalURL = new URL(currentPath, Astro.site);
 const ogImageURL = new URL('/og-capa.png', Astro.site).href;
@@ -21,6 +24,8 @@ const ogImageURL = new URL('/og-capa.png', Astro.site).href;
   <title>{title} — Micaella Dallagnolli Freitas</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {GOOGLE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />}
   <!-- Open Graph -->
   <meta property="og:title" content={`${title} — Micaella Dallagnolli Freitas`} />
   <meta property="og:description" content={description} />
@@ -123,6 +128,7 @@ const ogImageURL = new URL('/og-capa.png', Astro.site).href;
         <p>Porto Velho, Rondônia</p>
         <nav class="footer-shortcuts" aria-label="Atalhos">
           <a href="/comece-por-aqui">Comece por aqui</a>
+          <a href="/assuntos">Assuntos</a>
           <a href="/glossario">Glossário</a>
           <a href="/busca">Buscar</a>
         </nav>
