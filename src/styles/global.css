@@ -72,10 +72,12 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
 
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 1.5rem; max-width: var(--max-width); margin: 0 auto; gap: 1.5rem;
+  padding: 1rem 1.5rem; max-width: var(--max-width); margin: 0 auto; gap: 1.25rem;
 }
 
-.header-brand { text-decoration: none; flex-shrink: 0; }
+.header-brand { text-decoration: none; flex-shrink: 0; display: flex; align-items: center; gap: .7rem; }
+.brand-logo { height: 44px; width: auto; display: block; }
+.brand-text { display: block; }
 .header-brand:hover { text-decoration: none; }
 .brand-name { font-family: 'Montserrat',sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); display: block; letter-spacing: -.01em; }
 .brand-subtitle { font-family: 'Montserrat',sans-serif; font-size: .68rem; font-weight: 400; color: #a9c4e6; display: block; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
@@ -83,7 +85,7 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
 .site-nav { display: flex; gap: .15rem; flex-wrap: nowrap; }
 .site-nav a {
   font-family: 'Montserrat',sans-serif; font-weight: 600; font-size: .875rem;
-  color: #d3e2f5; text-decoration: none; padding: .5rem .75rem; white-space: nowrap;
+  color: #d3e2f5; text-decoration: none; padding: .5rem .6rem; white-space: nowrap;
   border-radius: 6px; transition: color .15s, background .15s; letter-spacing: .02em;
 }
 .site-nav a:hover,.site-nav a[aria-current="page"] { color: var(--white); background: rgba(255,255,255,.1); text-decoration: none; }
@@ -358,14 +360,14 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
 .copy-link:hover { background: var(--blue-light); }
 
 /* RESPONSIVE */
-@media (max-width: 1060px) {
-  .site-nav a { padding: .45rem .55rem; font-size: .82rem; }
-}
 @media (max-width: 900px) {
   .posts-grid { grid-template-columns: repeat(2,1fr); }
   .two-col-layout { grid-template-columns: 1fr; }
   .footer-inner { grid-template-columns: 1fr; }
   .footer-legal { text-align: left; }
+}
+/* Menu vira o botão de três linhas antes de faltar espaço para logo, menu e botão de contato. */
+@media (max-width: 1180px) {
   .header-inner { flex-wrap: wrap; gap: .75rem; padding: .85rem 1.25rem; }
   .menu-toggle { display: inline-flex; }
   .site-nav { display: none; order: 3; width: 100%; flex-direction: column; gap: .1rem; padding-bottom: .5rem; }
@@ -379,6 +381,8 @@ hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
   .header-cta { padding: .55rem .8rem; font-size: .72rem; }
   .brand-name { font-size: 1rem; }
   .brand-subtitle { font-size: .62rem; }
+  .brand-logo { height: 36px; }
+  .header-brand { gap: .55rem; }
   .page-header h1 { font-size: 1.5rem; }
   .post-header h1 { font-size: 1.75rem; }
   .prose { font-size: 1.12rem; }

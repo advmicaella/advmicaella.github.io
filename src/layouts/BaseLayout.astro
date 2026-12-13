@@ -44,7 +44,9 @@ const ogImageURL = new URL('/og-capa.png', Astro.site).href;
   <meta name="twitter:description" content={description} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title="Blog Jurídico — Micaella Dallagnolli Freitas" href="/rss.xml" />
   {schemaJSON && <script type="application/ld+json" set:html={JSON.stringify(schemaJSON)} />}
   {GA_ID && <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}></script>}
@@ -54,8 +56,11 @@ const ogImageURL = new URL('/og-capa.png', Astro.site).href;
   <header class="site-header" id="site-header">
     <div class="header-inner">
       <a href="/" class="header-brand">
-        <span class="brand-name">Micaella Dallagnolli</span>
-        <span class="brand-subtitle">Advogada · OAB/RO 14.891</span>
+        <img src="/logo-md.png" alt="" class="brand-logo" width="140" height="96" />
+        <span class="brand-text">
+          <span class="brand-name">Micaella Dallagnolli</span>
+          <span class="brand-subtitle">Advogada · OAB/RO 14.891</span>
+        </span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
         <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Início</a>
