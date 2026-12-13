@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import NewsletterForm from '../components/NewsletterForm.astro';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -140,6 +141,43 @@ const legalServiceSchema = {
     </section>
   )}
 
+  <!-- ÁREAS DE ATUAÇÃO -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom: 1.25rem;">Áreas de atuação</h2>
+      <div class="areas-grid">
+        <div class="area-card">Regularização Fundiária Urbana</div>
+        <div class="area-card">Usucapião Extrajudicial</div>
+        <div class="area-card">Adjudicação Compulsória</div>
+        <div class="area-card">ITBI e IPTU</div>
+        <div class="area-card">Registro de Imóveis</div>
+        <div class="area-card">Incorporação Imobiliária</div>
+        <div class="area-card">Direito de Vizinhança</div>
+        <div class="area-card">Loteamentos e Condomínios</div>
+      </div>
+      <div class="areas-foot">
+        <span>Atendimento presencial em Porto Velho (RO) ou por videochamada, mediante agendamento.</span>
+        <a href="https://wa.me/5569992740200" target="_blank" rel="noopener" class="btn btn-primary">Fale comigo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICAS NO INSTAGRAM -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="ig-band">
+        <div>
+          <h2>Dicas rápidas no Instagram</h2>
+          <p>Vídeos curtos sobre imóveis, documentos e cartório, explicados de um jeito simples.</p>
+        </div>
+        <div class="ig-band-actions">
+          <a href="/dicas" class="btn btn-light">Ver as dicas</a>
+          <a href="https://instagram.com/advmicaella" target="_blank" rel="noopener" class="btn btn-outline-light">Seguir @advmicaella</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUEM ESCREVE -->
   <section class="author-band">
     <div class="container">
@@ -156,6 +194,15 @@ const legalServiceSchema = {
           <a href="/sobre">Conheça a advogada →</a>
           <a href="https://instagram.com/advmicaella" target="_blank" rel="noopener">Siga @advmicaella no Instagram →</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section">
+    <div class="container">
+      <div class="home-newsletter newsletter-box">
+        <NewsletterForm />
       </div>
     </div>
   </section>

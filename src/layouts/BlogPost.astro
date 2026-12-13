@@ -22,6 +22,8 @@ const dataFormatada = date.toLocaleDateString('pt-BR', {
   year: 'numeric',
 });
 
+const categoriaSlug = categoria.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
 const articleURL = `https://advmicaella.github.io/blog/${slug}`;
 const shareText = encodeURIComponent(`${title}\n\n${articleURL}`);
 
@@ -45,6 +47,7 @@ const schema = {
 };
 ---
 <BaseLayout title={title} description={excerpt} schemaJSON={schema}>
+  <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
   <div class="section">
     <div class="container-narrow">
       <nav class="breadcrumb" aria-label="Caminho" style="margin-bottom: 1.5rem;">
@@ -52,7 +55,7 @@ const schema = {
         <span class="breadcrumb-sep">›</span>
         <a href="/blog">Artigos</a>
         <span class="breadcrumb-sep">›</span>
-        <span style="color: var(--text-light);">{title}</span>
+        <a href={`/blog/categoria/${categoriaSlug}`}>{categoria}</a>
       </nav>
       <article>
         <header class="post-header">
@@ -123,6 +126,22 @@ const schema = {
           });
         });
       </script>
+      <script is:inline>
+        (function () {
+          var bar = document.getElementById('read-progress-bar');
+          var art = document.querySelector('article');
+          if (!bar || !art) return;
+          function update() {
+            var r = art.getBoundingClientRect();
+            var total = r.height - window.innerHeight;
+            var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+            bar.style.width = (p * 100) + '%';
+          }
+          window.addEventListener('scroll', update, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        })();
+      </script>
 
       <div class="post-cta">
         <div class="post-cta-inner">
@@ -157,7 +176,7 @@ const schema = {
         </div>
       )}
 
-      <div style="margin: 2rem 0;">
+      <div class="newsletter-box" style="margin: 2rem 0;">
         <NewsletterForm />
       </div>
 
