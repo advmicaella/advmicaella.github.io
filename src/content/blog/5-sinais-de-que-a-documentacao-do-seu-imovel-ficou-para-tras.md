@@ -12,25 +12,25 @@ Muitos imóveis são usados por anos sem que ninguém perceba que os documentos 
 
 A seguir estão cinco sinais de que isso pode ter acontecido com o seu.
 
-## 1. A compra nunca foi registrada
+## A compra nunca foi registrada
 
 Contrato assinado e escritura em mãos dão a sensação de que está tudo resolvido. Mas, na compra e venda, quem passa o imóvel para o nome do comprador é o registro feito no Cartório de Registro de Imóveis. Enquanto o título não é registrado, quem vendeu continua sendo considerado o dono [1].
 
 Esse ponto está explicado com mais calma no artigo [Paguei tudo pelo imóvel, mas ainda não sou dono?](/blog/paguei-tudo-pelo-imovel-mas-ainda-nao-sou-dono).
 
-## 2. Ninguém conferiu as dívidas ligadas ao imóvel
+## Ninguém conferiu as dívidas ligadas ao imóvel
 
 Algumas dívidas acompanham o imóvel, e não apenas a pessoa. O IPTU atrasado é o exemplo mais conhecido: a lei prevê que esse débito passa para quem adquire o imóvel, salvo quando o título traz a prova de que ele está quitado [2]. No condomínio, quem adquire a unidade responde pelas dívidas de quem vendeu, inclusive multas e juros [3].
 
 Essas dívidas não costumam aparecer na matrícula. O IPTU fica no cadastro da prefeitura, e o condomínio, com a administração do prédio. Quem nunca pediu essas informações pode ter pendências antigas sem saber.
 
-## 3. A obra não chegou à matrícula
+## A obra não chegou à matrícula
 
 Construiu, ampliou ou demoliu parte do imóvel? A matrícula precisa mostrar isso. A lei prevê a averbação da edificação, da reconstrução e da demolição [4]. Sem ela, o registro continua descrevendo o imóvel como ele era antes, às vezes só o terreno.
 
 A matrícula é o espelho do imóvel. Quando o espelho mostra outra coisa, a diferença costuma aparecer na hora de vender, financiar ou fazer um inventário.
 
-## 4. A metragem real não bate com a do registro
+## A metragem real não bate com a do registro
 
 Às vezes a diferença aparece numa medição, numa obra no muro ou numa conversa com o vizinho: o terreno tem um tamanho, e a matrícula diz outro. Pode ser um erro antigo na descrição, uma medida feita com outro método ou uma divisa que foi mudando com os anos.
 
@@ -38,7 +38,7 @@ Essa diferença não deve ser ignorada, nem corrigida "no olho". Primeiro ela pr
 
 **Por que isso exige cuidado.** A medição precisa ser bem feita, e em alguns casos a diferença revela uma situação que vai além de um erro de medida. Por isso, antes de pensar em corrigir, vale entender de onde ela vem.
 
-## 5. O estado civil ou o nome mudou, e a matrícula não sabe
+## O estado civil ou o nome mudou, e a matrícula não sabe
 
 Casou, se divorciou ou mudou de nome? Os dados de quem aparece na matrícula precisam acompanhar a vida real. A lei prevê a averbação da alteração do nome por casamento e de outras circunstâncias que influenciam o registro ou as pessoas nele interessadas [5]. A sentença de divórcio também é averbada quando a partilha envolve imóveis [6].
 
