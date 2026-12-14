@@ -10,7 +10,9 @@
     "@anthropic-ai/sdk": "^0.36.0",
     "@astrojs/rss": "^4.0.0",
     "@astrojs/sitemap": "^3.1.6",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^4.16.0",
-    "googleapis": "^144.0.0"
+    "googleapis": "^144.0.0",
+    "satori": "^0.12.2"
   }
 }

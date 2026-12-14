@@ -44,9 +44,10 @@ const schema = {
     url: 'https://advmicaella.github.io',
   },
   url: articleURL,
+  image: `https://advmicaella.github.io/og/${slug}.png`,
 };
 ---
-<BaseLayout title={title} description={excerpt} schemaJSON={schema}>
+<BaseLayout title={title} description={excerpt} schemaJSON={schema} ogImage={`/og/${slug}.png`} ogImageAlt={`${title} — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891`}>
   <div class="read-progress" aria-hidden="true"><span id="read-progress-bar"></span></div>
   <div class="section">
     <div class="container-narrow">
