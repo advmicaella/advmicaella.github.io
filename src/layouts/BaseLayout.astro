@@ -6,15 +6,17 @@ interface Props {
   description?: string;
   schemaJSON?: object;
   noindex?: boolean;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
-const { title, description = 'Informação jurídica clara sobre direito imobiliário em Rondônia — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891', schemaJSON, noindex = false } = Astro.props;
+const { title, description = 'Informação jurídica clara sobre direito imobiliário em Rondônia — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891', schemaJSON, noindex = false, ogImage = '/og-capa.png', ogImageAlt = 'Direito imobiliário explicado com clareza — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891' } = Astro.props;
 const GA_ID = 'G-F1XGWE5ZFL';
 // Código de confirmação do Google Search Console (só o valor de content da Tag HTML).
 const GOOGLE_VERIFICATION = '';
 const currentPath = Astro.url.pathname;
 const canonicalURL = new URL(currentPath, Astro.site);
-const ogImageURL = new URL('/og-capa.png', Astro.site).href;
+const ogImageURL = new URL(ogImage, Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -36,7 +38,7 @@ const ogImageURL = new URL('/og-capa.png', Astro.site).href;
   <meta property="og:image" content={ogImageURL} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Direito imobiliário explicado com clareza — Micaella Dallagnolli Freitas, Advogada OAB/RO 14.891" />
+  <meta property="og:image:alt" content={ogImageAlt} />
   <!-- Twitter/X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content={ogImageURL} />
