@@ -9,6 +9,8 @@ on:
       - 'package.json'
       - 'astro.config.mjs'
       - 'tsconfig.json'
+      - '.github/workflows/**'
+  workflow_dispatch:        # permite publicar de novo pelo botão Run workflow
 
 permissions:
   contents: read
