@@ -12,15 +12,11 @@ Entender por que isso acontece exige compreender como o direito brasileiro encar
 
 ---
 
-## Duas formas de pensar a posse
+## O que a lei entende por posse
 
-Existem, na teoria do direito, duas grandes explicações para o que é a posse.
+O Código Civil considera possuidor todo aquele que tem de fato o exercício, pleno ou não, de algum dos poderes inerentes à propriedade (art. 1.196). Não é preciso ser dono, nem estar fisicamente no imóvel o tempo todo.
 
-A primeira, chamada de teoria subjetiva, foi desenvolvida pelo jurista Friedrich Carl von Savigny. Para ele, a posse é a junção de dois elementos: o corpus (a detenção física da coisa) e o animus (a intenção de tê-la como sua). Ou seja: só seria possuidor quem está com a coisa e quer ser dono dela.
-
-A segunda, a teoria objetiva, vem de Rudolf von Jhering. Para ele, basta o corpus — mas um corpus entendido de forma mais ampla: a conduta de dono, e não necessariamente a detenção física. Por essa visão, alguém pode ser possuidor mesmo estando longe da coisa, desde que aja como se fosse o titular dela.
-
-O direito brasileiro adotou, em regra, a teoria objetiva. É por isso que a posse pode ser exercida "de longe" — o que explica situações como a do proprietário que aluga um imóvel e continua sendo possuidor indireto, mesmo sem estar fisicamente lá.
+É por isso que o proprietário que aluga um imóvel continua sendo possuidor indireto, enquanto o inquilino tem a posse direta (art. 1.197).
 
 ---
 
@@ -34,11 +30,11 @@ O exemplo mais comum: se o locador tenta retomar o imóvel alugado sem seguir o 
 
 ---
 
-## Quem não tem essa proteção: o "fâmulo da posse"
+## Quem não tem essa proteção: o detentor
 
-Nem toda pessoa que está num imóvel é considerada possuidora. O Código Civil chama de "fâmulo da posse" (art. 1.198) quem detém o bem em nome de outra pessoa — o exemplo clássico é o caseiro, que cuida do imóvel em nome do verdadeiro possuidor.
+Nem toda pessoa que está num imóvel é considerada possuidora. O Código Civil chama de **detentor** (art. 1.198) quem, estando em relação de dependência com outra pessoa, conserva a posse em nome dela e cumpre as suas ordens ou instruções. O exemplo mais comum é o caseiro, que cuida do imóvel em nome de outra pessoa.
 
-O fâmulo da posse não tem as prerrogativas de um possuidor: ele não pode, por exemplo, propor uma ação possessória em nome próprio para se defender de uma ameaça à posse, porque juridicamente ele não exerce posse — apenas detenção.
+Para a lei, o detentor não é possuidor. Por isso, ele não tem as proteções que o Código Civil dá a quem exerce a posse.
 
 ---
 
