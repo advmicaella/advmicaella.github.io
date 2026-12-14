@@ -14,7 +14,7 @@ Existe uma confusão muito comum no dia a dia: a ideia de que quem mora num imó
 
 A propriedade é um direito real. Quem é proprietário de um imóvel tem, juridicamente, quatro poderes sobre ele: **usar, gozar (tirar proveito econômico), dispor (vender, doar, hipotecar) e reivindicar** (reaver o bem de quem o detenha indevidamente).
 
-Mas propriedade, no direito brasileiro, não nasce do pagamento nem do contrato — ela nasce do **registro**. É o que está na matrícula do imóvel no Cartório de Registro de Imóveis que define, perante todos, quem é o proprietário.
+Na compra e venda, a propriedade não passa ao comprador com o pagamento nem com o contrato: ela se transfere com o **registro** do título na matrícula do imóvel, no Cartório de Registro de Imóveis (art. 1.245 do Código Civil). É a matrícula que mostra, perante todos, quem consta como proprietário.
 
 ---
 
@@ -40,7 +40,7 @@ Ambos são possuidores. Apenas de naturezas diferentes.
 
 A lei reconhece que as posses têm origens e qualidades distintas:
 
-**Posse justa x injusta:** a posse justa é aquela que não foi adquirida por violência, clandestinidade ou abuso de confiança. A injusta tem algum desses vícios na origem — mas isso não impede que ela exista e seja protegida perante terceiros.
+**Posse justa x injusta:** o Código Civil considera justa a posse que não for violenta, clandestina ou precária (art. 1.200). A injusta tem algum desses vícios.
 
 **Posse de boa-fé x má-fé:** quem ignora que sua posse tem algum vício exerce posse de boa-fé. Quem sabe que está irregular exerce de má-fé. Essa distinção importa principalmente para benfeitorias e para os frutos gerados pelo imóvel.
 
@@ -55,14 +55,13 @@ Existe a ideia equivocada de que, sem escritura, não se tem nada. Mas a posse t
 Alguns exemplos concretos:
 
 - O inquilino pode buscar proteção possessória se o proprietário tentar retomar o imóvel sem processo judicial — mesmo sendo o "dono".
-- Herdeiros podem partilhar os direitos possessórios sobre um imóvel nunca escriturado, resolvendo entre si quem fica com o quê, mesmo sem que a propriedade formal esteja regularizada.
 - Uma posse prolongada, mansa, pacífica e com intenção de dono pode se transformar em propriedade — pela usucapião.
 
 ---
 
 ## Quando a posse se transforma em propriedade
 
-A usucapião é o instituto que faz essa conversão: transforma uma situação de fato (a posse) em um direito formal (a propriedade). Não é automático — exige o cumprimento de requisitos específicos que variam conforme a modalidade — mas é um caminho real e amplamente reconhecido pelos tribunais.
+A usucapião é o instituto que faz essa conversão: transforma uma situação de fato (a posse) em um direito formal (a propriedade). Não é automático — exige o cumprimento de requisitos específicos que variam conforme a modalidade — mas é um caminho previsto em lei.
 
 É justamente por isso que a posse importa tanto: ela pode ser o ponto de partida para a aquisição da propriedade, mesmo quando não há contrato, escritura ou registro.
 

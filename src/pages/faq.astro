@@ -26,7 +26,7 @@ const faqSchema = {
       name: 'O que é um contrato de gaveta e ele tem valor legal?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Contrato de gaveta é o nome popular dado a um contrato particular de compra e venda que nunca foi registrado em cartório. Ele tem valor entre as partes signatárias, mas não é oponível a terceiros e não transfere a propriedade definitiva. Para regularizar a situação, é possível registrar o contrato, lavrar escritura pública ou, dependendo do tempo de posse, ingressar com usucapião.',
+        text: 'Contrato de gaveta é o nome popular dado a um contrato particular de compra e venda que nunca foi registrado em cartório. Ele tem valor entre as partes signatárias, mas não é oponível a terceiros e não transfere a propriedade definitiva. Para regularizar a situação, conforme o caso, é possível lavrar escritura pública, registrar a promessa de compra e venda quando ela não tiver cláusula de arrependimento ou, dependendo do tempo de posse, ingressar com usucapião.',
       },
     },
     {
@@ -34,7 +34,7 @@ const faqSchema = {
       name: 'O que é usucapião e quando posso pedir?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Usucapião é a aquisição da propriedade pela posse prolongada, contínua e sem oposição. Os prazos variam: 5 anos para imóvel urbano de até 250 m² usado como moradia (usucapião especial urbana), 10 a 15 anos nas modalidades ordinárias e extraordinárias. Existem também modalidades para imóveis rurais e para casais. É necessário comprovar a posse e atender aos requisitos de cada modalidade.',
+        text: 'Usucapião é a aquisição da propriedade pela posse prolongada, contínua e sem oposição. Os prazos variam: 5 anos para imóvel urbano de até 250 m² usado como moradia (usucapião especial urbana), 10 a 15 anos nas modalidades ordinárias e extraordinárias. Existem também modalidades para imóveis rurais e a usucapião familiar, de 2 anos, em situações específicas entre ex-cônjuges ou ex-companheiros. É necessário comprovar a posse e atender aos requisitos de cada modalidade.',
       },
     },
     {
@@ -42,7 +42,7 @@ const faqSchema = {
       name: 'Posso fazer usucapião sem entrar na Justiça?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sim. Desde 2015, o Brasil permite a usucapião extrajudicial, feita diretamente no cartório de registro de imóveis, sem necessidade de ação judicial. O processo é mais rápido quando há consenso entre as partes. Porém, se houver qualquer oposição ou irregularidade documental, o pedido pode ser redirecionado ao Judiciário. Um advogado é indispensável e obrigatório nesse procedimento.',
+        text: 'Sim. Desde 2016, quando o Código de Processo Civil de 2015 entrou em vigor, a lei permite a usucapião extrajudicial, feita diretamente no cartório de registro de imóveis, sem necessidade de ação judicial. Se a documentação não estiver em ordem, o cartório pode rejeitar o pedido, o que não impede a ação judicial. Se houver impugnação, o caso pode ser levado ao Judiciário. Um advogado é indispensável e obrigatório nesse procedimento.',
       },
     },
     {
@@ -58,7 +58,7 @@ const faqSchema = {
       name: 'O que é ITBI e quando ele é cobrado?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'ITBI é o Imposto sobre Transmissão de Bens Imóveis — um tributo municipal cobrado sempre que há transferência onerosa (paga) de um imóvel entre pessoas vivas. É pago no momento de lavrar a escritura. A alíquota varia por município; em Porto Velho, é de 2% sobre o valor venal do imóvel ou o valor da transação, o que for maior.',
+        text: 'ITBI é o Imposto sobre Transmissão de Bens Imóveis — um tributo municipal cobrado sempre que há transferência onerosa (paga) de um imóvel entre pessoas vivas. A alíquota e as regras de pagamento são definidas pela lei de cada município.',
       },
     },
     {
@@ -66,7 +66,7 @@ const faqSchema = {
       name: 'Posso contestar o valor base do ITBI cobrado pela prefeitura?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Sim. Se o valor venal usado como base de cálculo pelo município estiver acima do valor real da transação, é possível impugnar administrativamente e, se necessário, judicialmente. O STJ já firmou entendimento de que o ITBI deve ser calculado sobre o valor real da transação, não sobre o valor venal de referência quando este for superior.',
+        text: 'Sim. A Lei Complementar 227/2026 mudou as regras do ITBI no Código Tributário Nacional: a base de cálculo é o valor venal do imóvel, e o contribuinte pode contestá-la por meio de avaliação contraditória. Como a mudança é recente, cada caso precisa ser analisado com cuidado.',
       },
     },
     {
@@ -90,7 +90,7 @@ const faqSchema = {
       name: 'Quanto tempo leva para regularizar um imóvel?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Depende muito da modalidade. Uma escritura simples pode ser lavrada em dias. Usucapião extrajudicial costuma levar de 3 a 12 meses. Usucapião judicial pode levar anos. Processos de Reurb envolvem etapas administrativas junto à prefeitura e podem variar bastante. O importante é iniciar o processo — a demora em regularizar pode gerar mais problemas com o tempo.',
+        text: 'Não há um prazo fixo. O tempo varia conforme o caminho escolhido, a documentação do imóvel, o cartório, a prefeitura ou o juízo envolvidos. O importante é iniciar o processo — a demora em regularizar pode gerar mais problemas com o tempo.',
       },
     },
     {
@@ -155,7 +155,7 @@ const faqSchema = {
                 <summary class="faq-question">O que é um contrato de gaveta e ele tem valor legal?</summary>
                 <div class="faq-answer">
                   <p>Contrato de gaveta é o nome popular dado a um contrato particular de compra e venda que nunca foi registrado em cartório. Ele tem valor entre as partes signatárias, mas <strong>não é oponível a terceiros</strong> e não transfere a propriedade definitiva.</p>
-                  <p>Para regularizar, é possível registrar o contrato, lavrar escritura pública ou, dependendo do tempo de posse, ingressar com usucapião.</p>
+                  <p>Para regularizar, conforme o caso, é possível lavrar escritura pública, registrar a promessa de compra e venda quando ela não tiver cláusula de arrependimento ou, dependendo do tempo de posse, ingressar com usucapião.</p>
                 </div>
               </details>
             </div>
@@ -171,7 +171,7 @@ const faqSchema = {
                   <ul>
                     <li><strong>5 anos</strong> — imóvel urbano de até 250 m² usado como moradia (usucapião especial urbana);</li>
                     <li><strong>10 a 15 anos</strong> — modalidades ordinárias e extraordinárias;</li>
-                    <li>Existem também modalidades para imóveis rurais e para casais.</li>
+                    <li>Existem também modalidades para imóveis rurais e a usucapião familiar, de 2 anos, em situações específicas entre ex-cônjuges ou ex-companheiros.</li>
                   </ul>
                   <p>É necessário comprovar a posse e atender aos requisitos de cada modalidade.</p>
                 </div>
@@ -180,8 +180,8 @@ const faqSchema = {
               <details class="faq-item" id="usucapiao-no-cartorio">
                 <summary class="faq-question">Posso fazer usucapião sem entrar na Justiça?</summary>
                 <div class="faq-answer">
-                  <p>Sim. Desde 2015, o Brasil permite a <strong>usucapião extrajudicial</strong>, feita diretamente no cartório de registro de imóveis, sem necessidade de ação judicial. O processo é mais rápido quando há consenso entre as partes.</p>
-                  <p>Se houver qualquer oposição ou irregularidade documental, o pedido pode ser redirecionado ao Judiciário. Um advogado é <strong>indispensável e obrigatório</strong> nesse procedimento.</p>
+                  <p>Sim. Desde 2016, quando o Código de Processo Civil de 2015 entrou em vigor, a lei permite a <strong>usucapião extrajudicial</strong>, feita diretamente no cartório de registro de imóveis, sem necessidade de ação judicial.</p>
+                  <p>Se a documentação não estiver em ordem, o cartório pode rejeitar o pedido, o que não impede a ação judicial. Se houver impugnação, o caso pode ser levado ao Judiciário. Um advogado é <strong>indispensável e obrigatório</strong> nesse procedimento.</p>
                 </div>
               </details>
             </div>
@@ -214,16 +214,16 @@ const faqSchema = {
               <details class="faq-item" id="o-que-e-itbi">
                 <summary class="faq-question">O que é ITBI e quando ele é cobrado?</summary>
                 <div class="faq-answer">
-                  <p>ITBI é o <strong>Imposto sobre Transmissão de Bens Imóveis</strong> — um tributo municipal cobrado sempre que há transferência onerosa (paga) de um imóvel entre pessoas vivas. É pago no momento de lavrar a escritura.</p>
-                  <p>Em Porto Velho, a alíquota é de <strong>2%</strong> sobre o valor venal do imóvel ou o valor da transação, o que for maior.</p>
+                  <p>ITBI é o <strong>Imposto sobre Transmissão de Bens Imóveis</strong> — um tributo municipal cobrado sempre que há transferência onerosa (paga) de um imóvel entre pessoas vivas.</p>
+                  <p>A alíquota e as regras de pagamento são definidas pela <strong>lei de cada município</strong>.</p>
                 </div>
               </details>
 
               <details class="faq-item" id="contestar-itbi">
                 <summary class="faq-question">Posso contestar o valor do ITBI cobrado pela prefeitura?</summary>
                 <div class="faq-answer">
-                  <p>Sim. Se o valor venal usado como base de cálculo estiver acima do valor real da transação, é possível impugnar administrativamente e, se necessário, judicialmente.</p>
-                  <p>O STJ já firmou entendimento de que o ITBI deve ser calculado sobre o <strong>valor real da transação</strong>, não sobre o valor venal de referência quando este for superior.</p>
+                  <p>Sim. A <strong>Lei Complementar 227/2026</strong> mudou as regras do ITBI no Código Tributário Nacional: a base de cálculo é o valor venal do imóvel, e o contribuinte pode contestá-la por meio de avaliação contraditória.</p>
+                  <p>Como a mudança é recente, cada caso precisa ser analisado com cuidado.</p>
                 </div>
               </details>
 
@@ -244,13 +244,7 @@ const faqSchema = {
               <details class="faq-item" id="tempo-para-regularizar">
                 <summary class="faq-question">Quanto tempo leva para regularizar um imóvel?</summary>
                 <div class="faq-answer">
-                  <p>Depende muito da modalidade:</p>
-                  <ul>
-                    <li>Escritura simples: pode ser lavrada em dias;</li>
-                    <li>Usucapião extrajudicial: costuma levar de 3 a 12 meses;</li>
-                    <li>Usucapião judicial: pode levar anos;</li>
-                    <li>Processos de Reurb: variam conforme a complexidade municipal.</li>
-                  </ul>
+                  <p>Não há um prazo fixo. O tempo varia conforme o caminho escolhido, a documentação do imóvel, o cartório, a prefeitura ou o juízo envolvidos.</p>
                   <p>O importante é iniciar o processo — a demora em regularizar pode gerar mais problemas com o tempo.</p>
                 </div>
               </details>

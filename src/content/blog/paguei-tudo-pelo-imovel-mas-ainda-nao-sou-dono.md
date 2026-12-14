@@ -1,7 +1,7 @@
 ---
 title: "Paguei tudo pelo imóvel — mas ainda não sou dono?"
 date: "2026-07-28"
-excerpt: "Pagar e assinar o contrato não basta. A propriedade de um imóvel só nasce com o registro em cartório — e ignorar isso pode custar caro."
+excerpt: "Pagar e assinar o contrato não basta. Na compra de um imóvel, a propriedade só passa ao comprador com o registro em cartório, e ignorar isso pode custar caro."
 categoria: "Cartório e Registro"
 tags: ["registro de imóveis", "matrícula", "contrato de compra e venda", "propriedade", "Porto Velho", "Rondônia"]
 ---
@@ -16,7 +16,7 @@ Mas juridicamente, ainda não é. E entender por quê pode evitar problemas muit
 
 Pagar o preço e assinar o contrato cria uma obrigação: o vendedor passa a dever a você a transferência do imóvel. Isso já é uma proteção — você pode exigir que ele cumpra o que prometeu.
 
-Mas propriedade é outra coisa. No direito brasileiro, a propriedade imobiliária só nasce quando a transferência é **registrada na matrícula do imóvel, no Cartório de Registro de Imóveis**.
+Mas propriedade é outra coisa. Na compra e venda, a propriedade do imóvel só passa ao comprador quando a transferência é **registrada na matrícula do imóvel, no Cartório de Registro de Imóveis**.
 
 A matrícula funciona como a certidão de nascimento do imóvel: é nela que consta, para todos os efeitos legais, quem tem os poderes de dono. Enquanto seu nome não estiver ali, você tem um direito contra o vendedor — mas ainda não tem a propriedade oponível ao mundo inteiro.
 
@@ -40,7 +40,7 @@ Enquanto o registro não acontece, você fica exposto a riscos que muita gente n
 
 **Penhora por dívidas do vendedor:** imagine que você pagou pelo imóvel, mas antes de registrar, o vendedor tem uma dívida executada na Justiça. Para os credores e para o juiz, aquele imóvel ainda está no nome do vendedor — e pode ser penhorado. O fato de você ter pago não protege você automaticamente nesse cenário.
 
-**Complicações em caso de morte do vendedor:** se o vendedor falecer antes do registro, o imóvel entra no inventário dele. Você terá que provar seu direito dentro daquele processo, lidando com herdeiros, prazo e custos que poderiam ter sido evitados.
+**Complicações em caso de morte do vendedor:** se o vendedor falecer antes do registro, o imóvel continua no nome dele. Para conseguir a transferência, você pode ter que lidar com os herdeiros e com o inventário, com tempo e custos que poderiam ter sido evitados.
 
 Esses são os três cenários mais comuns. Todos decorrem de um princípio simples: o contrato cria um direito pessoal, contra uma pessoa específica. O registro cria um direito real, oponível a todos.
 
@@ -62,4 +62,3 @@ Se você comprou um imóvel e ainda não sabe se o registro foi concluído, o ca
 
 **FONTES:**
 1. Código Civil — arts. 1.227, 1.245, 1.246, 1.247
-2. Paiva, João Pedro Lamana — Direito Registral: Registros Públicos

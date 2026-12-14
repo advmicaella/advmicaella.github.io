@@ -208,8 +208,8 @@ export const dicas: Dica[] = [
   },
   {
     url: 'https://www.instagram.com/p/DVdb2umDrai/',
-    titulo: 'Só é dono quem está na matrícula do imóvel',
-    resumo: 'Morar há anos no imóvel ou ter um contrato particular não faz de alguém o proprietário. A propriedade só se constitui com o registro na matrícula.',
+    titulo: 'Na compra, a propriedade passa com o registro na matrícula',
+    resumo: 'Morar há anos no imóvel ou ter um contrato particular não faz de alguém o proprietário. Na compra e venda, a propriedade passa ao comprador com o registro na matrícula.',
     assuntos: ['registro'],
     artigo: 'paguei',
   },
